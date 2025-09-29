@@ -1,0 +1,26 @@
+[
+ {
+  "class_name": "grade 1",
+  "docstatus": 0,
+  "doctype": "StudentClass",
+  "modified": "2025-09-26 08:02:14.130775",
+  "name": "class-1",
+  "teacher": "HR-EMP-00001"
+ },
+ {
+  "class_name": "grade 2",
+  "docstatus": 0,
+  "doctype": "StudentClass",
+  "modified": "2025-09-26 08:03:56.098741",
+  "name": "class-2",
+  "teacher": "HR-EMP-00002"
+ },
+ {
+  "class_name": "grade 3",
+  "docstatus": 0,
+  "doctype": "StudentClass",
+  "modified": "2025-09-26 08:04:12.507119",
+  "name": "class-3",
+  "teacher": "HR-EMP-00003"
+ }
+]

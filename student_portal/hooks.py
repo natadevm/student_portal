@@ -43,7 +43,7 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"student" : "public/js/student.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -57,7 +57,7 @@ app_license = "mit"
 # ----------
 
 # application home page (will override Website Settings)
-# home_page = "login"
+home_page = "h"
 
 # website user home page (by Role)
 # role_home_page = {
@@ -72,7 +72,21 @@ app_license = "mit"
 
 # Jinja
 # ----------
+fixtures=[
+    {
+        "dt":"Role",
+        "filters":[["name","in",["student", "teacher"]]]
+    },
+    {
+        "dt":"StudentClass",
+        "filters":[["class_name","in",["grade 1","grade 2","grade 3"]]]
+    },
+    {
+        "dt":"Item",
+        "filters":[["item_name","=","registration"]]
+    }
 
+]
 # add methods and filters to jinja environment
 # jinja = {
 # 	"methods": "student_portal.utils.jinja_methods",
@@ -81,10 +95,9 @@ app_license = "mit"
 
 # Installation
 # ------------
-
+from student_portal.student_portal.patch import sales_patch
 # before_install = "student_portal.install.before_install"
 # after_install = "student_portal.install.after_install"
-
 # Uninstallation
 # ------------
 
@@ -129,17 +142,17 @@ app_license = "mit"
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+override_doctype_class = {
+	"Sales Invoice": "student_portal.student_portal.overide.saleino.SalesInvoice"
+}
 
 # Document Events
 # ---------------
 # Hook on document methods and events
 
 # doc_events = {
-# 	"*": {
-# 		"on_update": "method",
+# 	"Sales Invoice": {
+# 		"before_submit": "student_portal.student_portal.overide.saleino",
 # 		"on_cancel": "method",
 # 		"on_trash": "method"
 # 	}
