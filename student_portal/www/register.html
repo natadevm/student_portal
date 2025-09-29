@@ -1,0 +1,23 @@
+<h2>Register a Student</h2>
+
+<form method="post">
+  <input type="text" name="first_name" placeholder="First Name" required><br><br>
+  <input type="text" name="last_name" placeholder="Last Name"><br><br>
+
+  <label for="student_class">Class:</label><br>
+  <select name="student_class" required>
+    {% for c in classes %}
+      <option value="{{ c.name }}">{{ c.class_name }}</option>
+    {% endfor %}
+  </select><br><br>
+
+  <input type="email" name="email" placeholder="Email"><br><br>
+  <input type="text" name="phone" placeholder="Phone"><br><br>
+  <input type="text" name="customer" placeholder="Customer"><br><br>
+
+  <button type="submit">Register Student</button>
+</form>
+
+{% if message %}
+  <p style="color: green;">{{ message }}</p>
+{% endif %}
